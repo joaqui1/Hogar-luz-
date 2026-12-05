@@ -2,6 +2,7 @@ import {
   businessGeo,
   businessPostalCode,
   businessStreetAddress,
+  facebookUrl,
   heroCoverImage,
   instagramUrl,
   phoneHref,
@@ -12,7 +13,7 @@ const telephone = phoneHref.replace("tel:", "")
 
 export const localBusinessSchema = {
   "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "NursingHome"],
+  "@type": "LocalBusiness",
   "@id": `${siteUrl}/#organization`,
   name: "Hogar Luz",
   alternateName: "Hogar Luz Bahía Blanca",
@@ -24,7 +25,7 @@ export const localBusinessSchema = {
   logo: `${siteUrl}/hogar-luz-icon.png`,
   address: {
     "@type": "PostalAddress",
-    ...(businessStreetAddress ? { streetAddress: businessStreetAddress } : {}),
+    streetAddress: businessStreetAddress,
     addressLocality: "Bahía Blanca",
     addressRegion: "Buenos Aires",
     postalCode: businessPostalCode,
@@ -54,7 +55,7 @@ export const localBusinessSchema = {
     areaServed: "AR",
     availableLanguage: ["es", "es-AR"],
   },
-  sameAs: [instagramUrl],
+  sameAs: [instagramUrl, facebookUrl],
   priceRange: "$$",
   knowsAbout: [
     "Geriátrico en Bahía Blanca",

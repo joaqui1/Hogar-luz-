@@ -4,12 +4,7 @@ export const seoTitle = "Geriátrico en Bahía Blanca | Hogar Luz"
 export const seoDescription =
   "Residencia para adultos mayores en Bahía Blanca con cuidado diario, actividades y ambiente familiar. Consultá disponibilidad en Hogar Luz, Zona Centro."
 
-export const landingSeoTitle = "Geriátrico en Bahía Blanca | Hogar Luz"
-export const landingSeoDescription =
-  "Hogar geriátrico en Bahía Blanca con trato familiar, acompañamiento diario y actividades. Consultá disponibilidad en Hogar Luz, Zona Centro."
-
-/** Completar cuando el cliente confirme publicar la dirección exacta en web y schema. */
-export const businessStreetAddress = ""
+export const businessStreetAddress = "Rondeau 350"
 export const businessPostalCode = "8000"
 export const businessGeo = {
   latitude: -38.7196,
@@ -51,6 +46,7 @@ export const mapsUrl =
 
 export const locationLabel = "Zona Centro, Bahía Blanca"
 export const instagramUrl = "https://www.instagram.com/hogar_luz/"
+export const facebookUrl = "https://www.facebook.com/profile.php?id=100063138044109"
 
 export const heroImage = "/gallery/optimized/hogar-luz-acompanamiento.jpg"
 export const heroCoverImage = "/images/hero-portada.png"

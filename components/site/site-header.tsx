@@ -15,11 +15,12 @@ export type NavItem = {
 
 type SiteHeaderProps = {
   navItems: NavItem[]
+  currentPage?: string
   homeHref?: string
   overlay?: boolean
 }
 
-export function SiteHeader({ navItems, homeHref = "/", overlay = false }: SiteHeaderProps) {
+export function SiteHeader({ navItems, currentPage, homeHref = "/", overlay = false }: SiteHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -38,12 +39,30 @@ export function SiteHeader({ navItems, homeHref = "/", overlay = false }: SiteHe
     }
   }, [isMenuOpen])
 
+  useEffect(() => {
+    if (!isMenuOpen) return
+
+    const desktop = window.matchMedia("(min-width: 1280px)")
+    const closeOnDesktop = () => {
+      if (desktop.matches) setIsMenuOpen(false)
+    }
+
+    closeOnDesktop()
+    desktop.addEventListener("change", closeOnDesktop)
+    return () => desktop.removeEventListener("change", closeOnDesktop)
+  }, [isMenuOpen])
+
   const onHero = overlay && !scrolled
 
   const renderNavLink = (item: NavItem, className: string) => {
     if (item.isPage) {
       return (
-        <Link href={item.href} className={className} onClick={() => setIsMenuOpen(false)}>
+        <Link
+          href={item.href}
+          className={className}
+          aria-current={item.href === currentPage ? "page" : undefined}
+          onClick={() => setIsMenuOpen(false)}
+        >
           {item.label}
         </Link>
       )
@@ -56,7 +75,7 @@ export function SiteHeader({ navItems, homeHref = "/", overlay = false }: SiteHe
   }
 
   const navLinkBase =
-    "relative rounded-full px-2.5 py-2 text-[0.78rem] font-medium transition-[color,background-color,box-shadow] duration-200 lg:text-[0.9rem]"
+    "relative whitespace-nowrap rounded-full px-2.5 py-2 text-[0.78rem] font-medium transition-[color,background-color,box-shadow] duration-200 aria-[current=page]:font-extrabold aria-[current=page]:underline aria-[current=page]:underline-offset-4 xl:px-1.5 xl:text-[0.9rem] 2xl:px-2.5"
 
   const linkClass = onHero
     ? `${navLinkBase} text-white/82 hover:bg-white/12 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8A574]`
@@ -64,7 +83,7 @@ export function SiteHeader({ navItems, homeHref = "/", overlay = false }: SiteHe
 
   const headerClass = onHero
     ? "fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#17363A]/20 shadow-[0_8px_32px_rgba(8,24,26,0.12)] backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-[#17363A]/15"
-    : "fixed inset-x-0 top-0 z-50 border-b border-[#DDD8C4]/85 bg-[#FBF8EC]/94 shadow-[0_8px_28px_rgba(57,66,41,0.055)] backdrop-blur-md"
+    : "fixed inset-x-0 top-0 z-50 border-b border-[#DDD8C4]/85 bg-[#FBF8EC]/[0.94] shadow-[0_8px_28px_rgba(57,66,41,0.055)] backdrop-blur-md"
   const brandMark = (
     <span className="flex min-w-0 items-center gap-2.5 lg:gap-3.5">
       <Brand inverse={onHero} />
@@ -85,8 +104,8 @@ export function SiteHeader({ navItems, homeHref = "/", overlay = false }: SiteHe
 
   return (
     <header className={headerClass}>
-      <div className="w-full px-4 sm:px-6 lg:px-11">
-        <div className="flex h-16 items-center justify-between gap-3 lg:h-24 lg:gap-5 xl:h-[100px]">
+      <div className="w-full px-4 sm:px-6 lg:px-8 2xl:px-11">
+        <div className="flex h-16 items-center justify-between gap-3 lg:h-24 xl:h-[100px] xl:gap-4">
           {homeHref === "/" ? (
             <a href="#inicio" aria-label="Ir al inicio de Hogar Luz" className={`${focusRingClass()} min-w-0 shrink-0 rounded-xl`}>
               {brandMark}
@@ -97,7 +116,7 @@ export function SiteHeader({ navItems, homeHref = "/", overlay = false }: SiteHe
             </Link>
           )}
 
-          <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex xl:gap-1.5" aria-label="Navegación principal">
+          <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1.5 xl:flex" aria-label="Navegación principal">
             {navItems.map((item) => (
               <span key={`${item.href}-${item.label}`}>
                 {renderNavLink(
@@ -115,7 +134,7 @@ export function SiteHeader({ navItems, homeHref = "/", overlay = false }: SiteHe
           <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             <a
               href={phoneHref}
-              className={`${focusRingClass()} hidden h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors lg:inline-flex xl:h-12 xl:px-6 xl:text-[0.98rem] ${
+              className={`${focusRingClass()} hidden h-12 items-center gap-2 rounded-full px-6 text-[0.98rem] font-semibold transition-colors xl:inline-flex ${
                 onHero ? "text-white/85 hover:bg-white/10 hover:text-white" : "border border-[#CBCBB7] bg-white/55 text-[#25221F] hover:bg-white"
               }`}
               aria-label={`Llamar al ${phoneLabel}`}
@@ -126,7 +145,7 @@ export function SiteHeader({ navItems, homeHref = "/", overlay = false }: SiteHe
 
             <Button
               asChild
-              className={`hidden h-10 rounded-full px-4 text-sm font-bold shadow-none lg:inline-flex xl:h-12 xl:px-6 xl:text-[0.98rem] ${
+              className={`hidden h-12 rounded-full px-6 text-[0.98rem] font-bold shadow-none xl:inline-flex ${
                 onHero
                   ? "bg-[#394229] text-white shadow-[0_8px_24px_rgba(57,66,41,0.28)] hover:bg-[#2D3421]"
                   : "bg-[#394229] text-white shadow-[0_10px_24px_rgba(57,66,41,0.16)] hover:bg-[#2D3421]"
@@ -149,7 +168,7 @@ export function SiteHeader({ navItems, homeHref = "/", overlay = false }: SiteHe
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Consultar por WhatsApp"
-              className={`${focusRingClass()} inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#394229] px-3 text-[0.78rem] font-bold text-white shadow-[0_10px_22px_rgba(57,66,41,0.16)] transition hover:bg-[#2D3421] lg:hidden`}
+              className={`${focusRingClass()} inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#394229] px-3 text-[0.78rem] font-bold text-white shadow-[0_10px_22px_rgba(57,66,41,0.16)] transition hover:bg-[#2D3421] xl:hidden`}
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span className="hidden min-[380px]:inline">WhatsApp</span>
@@ -157,7 +176,7 @@ export function SiteHeader({ navItems, homeHref = "/", overlay = false }: SiteHe
 
             <button
               type="button"
-              className={`${focusRingClass()} flex h-10 w-10 items-center justify-center rounded-full border transition-colors lg:hidden ${
+              className={`${focusRingClass()} flex h-10 w-10 items-center justify-center rounded-full border transition-colors xl:hidden ${
                 onHero
                   ? "border-white/25 bg-white/10 text-white hover:bg-white/18"
                   : "border-[#C9CCB6] bg-white/50 text-[#394229] hover:bg-white"
@@ -175,36 +194,9 @@ export function SiteHeader({ navItems, homeHref = "/", overlay = false }: SiteHe
         {isMenuOpen && (
           <nav
             id="menu-movil"
-            className={`grid gap-0.5 border-t py-4 lg:hidden ${onHero ? "border-white/12" : "border-[#D7D6C4]"}`}
+            className={`grid max-h-[calc(100dvh-4rem)] gap-0.5 overflow-y-auto border-t py-4 lg:max-h-[calc(100dvh-6rem)] xl:hidden ${onHero ? "border-white/12" : "border-[#D7D6C4]"}`}
             aria-label="Navegación móvil"
           >
-            <div className="mb-3 grid gap-2 px-0.5 sm:grid-cols-2">
-              <Button asChild className="h-12 w-full rounded-full bg-[#394229] font-bold text-white hover:bg-[#2D3421]">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Consultar por WhatsApp"
-                  className={focusRingClass()}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  WhatsApp
-                </a>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                className={`h-12 w-full rounded-full font-bold ${
-                  onHero ? "border-white/30 bg-white/10 text-white hover:bg-white/18" : "border-[#C9CCB6] bg-white/50 text-[#25221F]"
-                }`}
-              >
-                <a href={phoneHref} className={focusRingClass()} onClick={() => setIsMenuOpen(false)} aria-label={`Llamar al ${phoneLabel}`}>
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                  Llamar
-                </a>
-              </Button>
-            </div>
             {navItems.map((item) => (
               <div key={`${item.href}-${item.label}-mobile`}>
                 {renderNavLink(

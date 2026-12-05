@@ -1,10 +1,12 @@
 import Link from "next/link"
-import { MapPin, MessageCircle, Phone } from "lucide-react"
+import { Facebook, Instagram, MapPin, MessageCircle, Phone } from "lucide-react"
 import { Brand } from "@/components/site/brand"
 import type { NavItem } from "@/components/site/site-header"
 import {
   businessStreetAddress,
+  facebookUrl,
   focusRingClass,
+  instagramUrl,
   locationLabel,
   phoneHref,
   phoneLabel,
@@ -14,10 +16,9 @@ import {
 
 type SiteFooterProps = {
   navItems: NavItem[]
-  extraLinks?: { href: string; label: string }[]
 }
 
-export function SiteFooter({ navItems, extraLinks = [] }: SiteFooterProps) {
+export function SiteFooter({ navItems }: SiteFooterProps) {
   const year = new Date().getFullYear()
 
   return (
@@ -52,15 +53,6 @@ export function SiteFooter({ navItems, extraLinks = [] }: SiteFooterProps) {
                 </a>
               ),
             )}
-            {extraLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`${focusRingClass()} w-fit rounded-md transition-colors hover:text-white`}
-              >
-                {link.label}
-              </Link>
-            ))}
           </div>
         </nav>
 
@@ -96,19 +88,30 @@ export function SiteFooter({ navItems, extraLinks = [] }: SiteFooterProps) {
               <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               WhatsApp
             </a>
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${focusRingClass()} flex w-fit items-center gap-2 rounded-md transition-colors hover:text-white`}
+            >
+              <Instagram className="h-4 w-4 shrink-0" aria-hidden="true" />
+              Instagram @hogar_luz
+            </a>
+            <a
+              href={facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${focusRingClass()} flex w-fit items-center gap-2 rounded-md transition-colors hover:text-white`}
+            >
+              <Facebook className="h-4 w-4 shrink-0" aria-hidden="true" />
+              Facebook
+            </a>
           </div>
         </div>
       </div>
 
       <p className="mx-auto mt-10 max-w-[1140px] border-t border-white/12 pt-6 text-sm text-white/50">
         © {year} Hogar Luz. Todos los derechos reservados.
-        <span aria-hidden="true"> · </span>
-        <Link
-          href="/desarrollo-web"
-          className={`${focusRingClass()} rounded-md underline-offset-4 transition-colors hover:text-white hover:underline`}
-        >
-          Desarrollo web
-        </Link>
       </p>
     </footer>
   )

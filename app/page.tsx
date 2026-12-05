@@ -11,6 +11,7 @@ import {
   type LucideIcon,
   Users,
 } from "lucide-react"
+import { FamilyTestimonials } from "@/components/site/family-testimonials"
 import { HomeHero } from "@/components/site/home-hero"
 import { PhotoGallery } from "@/components/site/photo-gallery"
 import { SectionIntro } from "@/components/site/section-intro"
@@ -116,7 +117,6 @@ export default function HogarLuzPage() {
         <HomeHero />
 
         <section id="cuidado" className="scroll-mt-24 section-alt section-pad">
-          <span id="servicios" className="block scroll-mt-24" aria-hidden="true" />
           <div className="site-container">
             <SectionIntro eyebrow="Por qué elegirnos" title="Más de 8 años cuidando y acompañando a nuestros abuelos">
               Experiencia, calidez y acompañamiento integral para que cada residente viva el día a día en un entorno
@@ -138,7 +138,7 @@ export default function HogarLuzPage() {
               ))}
             </div>
 
-            <div className="mt-12 rounded-2xl border border-[#E7DED2] bg-[#FFFDF8] p-6 shadow-[0_16px_44px_rgba(23,54,58,0.05)] md:p-8">
+            <div id="servicios" className="mt-12 scroll-mt-28 rounded-2xl border border-[#E7DED2] bg-[#FFFDF8] p-6 shadow-[0_16px_44px_rgba(23,54,58,0.05)] md:p-8">
               <div className="max-w-3xl">
                 <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#B85F39] sm:text-sm">
                   Servicios de salud y bienestar
@@ -181,14 +181,16 @@ export default function HogarLuzPage() {
           </div>
         </section>
 
+        <FamilyTestimonials />
+
         <section id="consulta" className="scroll-mt-24 section-surface section-pad">
           <div className="site-container grid gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
-            <div>
+            <div className="text-center lg:text-left">
               <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#B85F39] sm:text-sm">Cómo consultar</p>
-              <h2 className="mt-3 font-heading text-display font-bold text-[#17363A]">
+              <h2 className="mx-auto mt-3 max-w-lg font-heading text-display font-bold text-[#17363A] lg:mx-0">
                 Consultá disponibilidad o coordiná una visita
               </h2>
-              <div className="mt-6 grid gap-3 text-sm font-extrabold text-[#17363A] sm:text-base">
+              <div className="mx-auto mt-6 grid w-fit gap-3 text-left text-sm font-extrabold text-[#17363A] sm:text-base lg:mx-0">
                 <p className="flex items-center gap-2">
                   <MapPin className="h-5 w-5 shrink-0 text-[#215E5B]" aria-hidden="true" />
                   Rondeau 350, Bahía Blanca
@@ -198,7 +200,7 @@ export default function HogarLuzPage() {
                   {phoneLabel}
                 </a>
               </div>
-              <div className="mt-7 max-w-md rounded-xl border border-[#E7DED2] bg-[#FBF7EF] p-5 shadow-[0_10px_28px_rgba(23,54,58,0.04)]">
+              <div className="mx-auto mt-7 max-w-md rounded-xl border border-[#E7DED2] bg-[#FBF7EF] p-5 shadow-[0_10px_28px_rgba(23,54,58,0.04)] lg:mx-0">
                 <WhatsappConsult showTopics={false} showPhoneLink={false} />
               </div>
             </div>
@@ -232,10 +234,7 @@ export default function HogarLuzPage() {
 
       </main>
 
-      <SiteFooter
-        navItems={homeNavItems}
-        extraLinks={[{ href: "/geriatrico-bahia-blanca", label: "Geriátrico Bahía Blanca" }]}
-      />
+      <SiteFooter navItems={homeNavItems} />
     </div>
   )
 }
